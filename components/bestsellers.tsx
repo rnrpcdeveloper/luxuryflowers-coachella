@@ -1,68 +1,68 @@
-'use client'
+"use client";
 
-import { useState } from 'react'
-import Image from 'next/image'
-import { Heart, ShoppingCart } from 'lucide-react'
+import { useState } from "react";
+import Image from "next/image";
+import { Heart, ShoppingCart } from "lucide-react";
 
 interface BestsellerItem {
-  id: string
-  name: string
-  price: number
-  rating: number
-  reviews: number
-  image: string
-  isFavorite?: boolean
+  id: string;
+  name: string;
+  price: number;
+  rating: number;
+  reviews: number;
+  image: string;
+  isFavorite?: boolean;
 }
 
 export function Bestsellers() {
-  const [favorites, setFavorites] = useState<Set<string>>(new Set())
+  const [favorites, setFavorites] = useState<Set<string>>(new Set());
 
   const bestsellerItems: BestsellerItem[] = [
     {
-      id: '1',
-      name: 'Red Romance Bouquet',
+      id: "1",
+      name: "Red Romance Bouquet",
       price: 89.99,
       rating: 4.9,
       reviews: 234,
-      image: 'https://images.unsplash.com/photo-1518895949389-7d71bcdd2f20?w=500&h=500&fit=crop',
+      image: "/images/7.jpg",
     },
     {
-      id: '2',
-      name: 'Sunny Day Arrangement',
+      id: "2",
+      name: "Sunny Day Arrangement",
       price: 79.99,
       rating: 4.8,
       reviews: 189,
-      image: 'https://images.unsplash.com/photo-1561181286-d3fee7d55364?w=500&h=500&fit=crop',
+      image: "/images/2.jpg",
     },
     {
-      id: '3',
-      name: 'Garden Dream Collection',
+      id: "3",
+      name: "Garden Dream Collection",
       price: 99.99,
       rating: 5.0,
       reviews: 312,
-      image: 'https://images.unsplash.com/photo-1549927065-cb4c6e688c30?w=500&h=500&fit=crop',
+      image: "/images/4.jpg",
     },
     {
-      id: '4',
-      name: 'Tropical Paradise Mix',
+      id: "4",
+      name: "Tropical Paradise Mix",
       price: 94.99,
       rating: 4.7,
       reviews: 156,
-      image: 'https://images.unsplash.com/photo-1568702846914-96b305d2aaeb?w=500&h=500&fit=crop',
+      image: "/images/3.jpg",
     },
-  ]
+  ];
 
   const toggleFavorite = (id: string) => {
     setFavorites((prev) => {
-      const newFavorites = new Set(prev)
+      const newFavorites = new Set(prev);
       if (newFavorites.has(id)) {
-        newFavorites.delete(id)
+        newFavorites.delete(id);
       } else {
-        newFavorites.add(id)
+        newFavorites.add(id);
       }
-      return newFavorites
-    })
-  }
+      return newFavorites;
+    });
+  };
 
   return (
     <section id="bestsellers" className="bg-background py-20">
@@ -74,10 +74,13 @@ export function Bestsellers() {
               Customer Favorites
             </span>
           </div>
-          <h2 className="text-4xl font-bold text-foreground mb-4">Bestselling Arrangements</h2>
+          <h2 className="text-4xl font-bold text-foreground mb-4">
+            Bestselling Arrangements
+          </h2>
           <div className="w-16 h-1 bg-accent mx-auto mb-4"></div>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            Discover the flower arrangements our customers love most. Handpicked selections that bring joy to every occasion.
+            Discover the flower arrangements our customers love most. Handpicked
+            selections that bring joy to every occasion.
           </p>
         </div>
 
@@ -107,8 +110,8 @@ export function Bestsellers() {
                   <Heart
                     className={`w-5 h-5 transition-all duration-200 ${
                       favorites.has(item.id)
-                        ? 'fill-accent text-accent'
-                        : 'text-muted-foreground hover:text-accent'
+                        ? "fill-accent text-accent"
+                        : "text-muted-foreground hover:text-accent"
                     }`}
                   />
                 </button>
@@ -136,8 +139,8 @@ export function Bestsellers() {
                         key={i}
                         className={`text-sm ${
                           i < Math.floor(item.rating)
-                            ? 'text-accent'
-                            : 'text-muted'
+                            ? "text-accent"
+                            : "text-muted"
                         }`}
                       >
                         ★
@@ -168,5 +171,5 @@ export function Bestsellers() {
         </div>
       </div>
     </section>
-  )
+  );
 }
